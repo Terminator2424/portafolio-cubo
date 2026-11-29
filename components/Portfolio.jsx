@@ -67,9 +67,26 @@ function RoleTicker() {
   );
 }
 
+function timeAgo(iso) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (m < 60) return 'hace unos minutos';
+  const h = Math.round(m / 60);
+  if (h < 24) return `hace ${h} h`;
+  const d = Math.round(h / 24);
+  if (d < 14) return `hace ${d} ${d === 1 ? 'día' : 'días'}`;
+  if (d < 60) return `hace ${Math.round(d / 7)} sem`;
+  return `hace ${Math.round(d / 30)} meses`;
+}
+
+// Se calcula en el navegador para no desfasarse con la caché de la página
+function Ago({ iso }) {
+  const [t, setT] = useState('');
+  useEffect(() => { setT(timeAgo(iso)); }, [iso]);
+  return t ? <span className="text-slate-400">· {t}</span> : null;
+}
 const TICKER = ['JAVA', 'QUARKUS', 'SPRING BOOT', 'PYTHON', 'IA LOCAL', 'REDES', 'CIBERSEGURIDAD', 'NEXT.JS', 'REACT NATIVE', 'THREE.JS', 'MYSQL', 'POSTGRESQL', 'DOCKER', 'GIT'];
 
-export default function Portfolio({ projects, source, systems, skills }) {
+export default function Portfolio({ projects, source, systems, skills, latest }) {
   const [selected, setSelected] = useState(null);
   const isMobile = useIsMobile();
   const total = projects.length;
@@ -145,7 +162,19 @@ export default function Portfolio({ projects, source, systems, skills }) {
               {real} {real === 1 ? 'proyecto' : 'proyectos'} · {shape.label}
             </span>
           </motion.div>
-          <p className="mt-3 hidden max-w-sm font-mono text-[10px] leading-relaxed text-slate-500 md:block">
+          {latest && (
+          <a
+            href={latest.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="chip pointer-events-auto mt-3 font-mono text-[10px] text-cyan-200 md:text-xs"
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />
+            Último avance: {latest.name}
+            <Ago iso={latest.pushed} />
+          </a>
+        )}
+        <p className="mt-3 hidden max-w-sm font-mono text-[10px] leading-relaxed text-slate-500 md:block">
             Cada repo nuevo suma una cara: el cubo evoluciona a octaedro, dodecaedro e icosaedro.
           </p>
         </div>

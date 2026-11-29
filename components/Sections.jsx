@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import GithubIcon from './GithubIcon';
 import { PROFILE } from '@/lib/profile';
 import SystemArt from './SystemArt';
+import FLAGS from '@/lib/site-flags.json';
 
 const fade = {
   hidden: { opacity: 0, y: 36 },
@@ -111,7 +112,7 @@ function FeaturedSystem({ s }) {
           <SystemArt s={s} />
         </div>
         <div className="relative p-7 md:col-span-3 md:p-9">
-          <span className="chip font-mono text-[10px] tracking-[0.2em] text-fuchsia-200">EL MÁS TRABAJADO</span>
+          {s.status && <span className="chip mr-2 font-mono text-[10px] text-emerald-200">{s.status}</span>}<span className="chip font-mono text-[10px] tracking-[0.2em] text-fuchsia-200">EL MÁS TRABAJADO</span>
           <h3 className="mt-4 text-3xl font-bold md:text-4xl">{s.title}</h3>
           <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">{s.kind}</p>
           <p className="mt-4 leading-relaxed text-slate-300 md:text-lg">{s.description}</p>
@@ -133,6 +134,7 @@ function SystemCard({ s }) {
       <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-indigo-950 via-[#0b0820] to-fuchsia-950">
         <SystemArt s={s} />
         <span className="chip absolute left-3 top-3 font-mono text-[10px] text-cyan-200">{s.kind}</span>
+        {s.status && <span className="chip absolute right-3 top-3 font-mono text-[10px] text-emerald-200">{s.status}</span>}
       </div>
       <div className="p-6">
         <h3 className="text-xl font-bold md:text-2xl">{s.title}</h3>
@@ -201,7 +203,7 @@ export default function Sections({ projects, source, systems, skills }) {
               <h3 className="font-mono text-sm tracking-[0.2em] text-violet-300">{g.group.toUpperCase()}</h3>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {g.items.map((s) => (
-                  <span key={s} className="chip text-sm text-slate-100">{s}</span>
+                  <span key={s} title={g.counts?.[s] ? `En ${g.counts[s]} proyectos` : undefined} className="chip text-sm text-slate-100">{s}{g.counts?.[s] > 1 && <span className="font-mono text-[10px] text-cyan-300">&times;{g.counts[s]}</span>}</span>
                 ))}
               </div>
             </motion.div>
@@ -213,7 +215,10 @@ export default function Sections({ projects, source, systems, skills }) {
         <p className="max-w-xl text-slate-300 md:text-lg">
           ¿Tienes una idea, una práctica o un proyecto en mente? Escríbeme y lo construimos.
         </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {FLAGS.cv && (
+        <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="btn-neon mt-8 text-sm">Descargar CV</a>
+      )}
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
           {links.map(([label, text, href, icon]) => (
             <motion.a
               key={label}

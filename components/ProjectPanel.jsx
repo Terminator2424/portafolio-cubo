@@ -39,6 +39,23 @@ function Demo({ src, name }) {
     </div>
   );
 }
+function LangBar({ langs }) {
+  if (!langs || langs.length < 2) return null;
+  return (
+    <div className="mt-4">
+      <div className="flex h-1.5 overflow-hidden rounded-full bg-white/10">
+        {langs.map((l) => (
+          <span key={l.name} style={{ width: `${l.pct}%`, background: LANG_COLORS[l.name] || '#22d3ee' }} />
+        ))}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-slate-400">
+        {langs.map((l) => (
+          <span key={l.name}>{l.name} {l.pct}%</span>
+        ))}
+      </div>
+    </div>
+  );
+}
 function Body({ project, index, total, onClose, onPrev, onNext }) {
   const color = LANG_COLORS[project.language] || '#22d3ee';
   return (
@@ -64,6 +81,7 @@ function Body({ project, index, total, onClose, onPrev, onNext }) {
       <h2 className="mt-3 break-words text-2xl font-bold leading-tight md:text-3xl">{project.name}</h2>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-200">
+        {project.status && <span className="chip text-emerald-200">{project.status}</span>}
         {project.featured && <span className="chip text-fuchsia-200">Más trabajado</span>}
         <span className="chip">
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: color, boxShadow: `0 0 10px ${color}` }} />
@@ -73,6 +91,8 @@ function Body({ project, index, total, onClose, onPrev, onNext }) {
       </div>
 
       <p className="mt-4 text-sm leading-relaxed text-slate-300 md:text-[15px]">{project.description}</p>
+
+      <LangBar langs={project.languages} />
 
       {project.gif && <Demo key={project.gif} src={project.gif} name={project.name} />}
 
