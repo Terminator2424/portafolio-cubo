@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import GithubIcon from './GithubIcon';
+import { useLang } from './LangProvider';
 
 const LANG_COLORS = {
   Java: '#f89820', JavaScript: '#f7df1e', TypeScript: '#3178c6', Python: '#3776ab',
@@ -58,6 +59,7 @@ function LangBar({ langs }) {
 }
 function Body({ project, index, total, onClose, onPrev, onNext }) {
   const color = LANG_COLORS[project.language] || '#22d3ee';
+  const { t, descOf } = useLang();
   return (
     <motion.div
       key={project.id}
@@ -67,22 +69,22 @@ function Body({ project, index, total, onClose, onPrev, onNext }) {
     >
       <div className="flex items-start justify-between gap-3">
         <span className="font-mono text-[11px] tracking-[0.25em] text-cyan-300">
-          PROYECTO {pad(index + 1)} / {pad(total)}
+          {t('PROYECTO')} {pad(index + 1)} / {pad(total)}
         </span>
         <button
           onClick={onClose}
-          aria-label="Cerrar panel"
+          aria-label={t('Cerrar panel')}
           className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-cyan-300 hover:text-cyan-300"
         >
           ✕
         </button>
       </div>
 
-      <h2 className="mt-3 break-words text-2xl font-bold leading-tight md:text-3xl">{project.name}</h2>
+      <h2 className="mt-3 break-words text-2xl font-bold leading-tight md:text-3xl">{project.placeholder ? t(project.name) : project.name}</h2>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-200">
-        {project.status && <span className="chip text-emerald-200">{project.status}</span>}
-        {project.featured && <span className="chip text-fuchsia-200">Más trabajado</span>}
+        {project.status && <span className="chip text-emerald-200">{t(project.status)}</span>}
+        {project.featured && <span className="chip text-fuchsia-200">{t('Más trabajado')}</span>}
         <span className="chip">
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: color, boxShadow: `0 0 10px ${color}` }} />
           {project.language}
@@ -90,7 +92,7 @@ function Body({ project, index, total, onClose, onPrev, onNext }) {
         {project.stars > 0 && <span className="chip">★ {project.stars}</span>}
       </div>
 
-      <p className="mt-4 text-sm leading-relaxed text-slate-300 md:text-[15px]">{project.description}</p>
+      <p className="mt-4 text-sm leading-relaxed text-slate-300 md:text-[15px]">{descOf(project)}</p>
 
       <LangBar langs={project.languages} />
 
@@ -106,18 +108,18 @@ function Body({ project, index, total, onClose, onPrev, onNext }) {
 
       <div className="mt-6 flex flex-wrap gap-3">
         <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn-neon">
-          <GithubIcon /> {project.placeholder ? 'Ver mi perfil' : 'Ver en GitHub'}
+          <GithubIcon /> {project.placeholder ? t('Ver mi perfil') : t('Ver en GitHub')}
         </a>
         {project.homepage && (
           <a href={project.homepage} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            Demo en vivo ↗
+            {t('Demo en vivo')} ↗
           </a>
         )}
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-slate-400">
-        <button onClick={onPrev} className="transition hover:text-cyan-300">← Anterior</button>
-        <button onClick={onNext} className="transition hover:text-cyan-300">Siguiente →</button>
+        <button onClick={onPrev} className="transition hover:text-cyan-300">{t('← Anterior')}</button>
+        <button onClick={onNext} className="transition hover:text-cyan-300">{t('Siguiente →')}</button>
       </div>
     </motion.div>
   );

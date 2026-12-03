@@ -7,6 +7,7 @@ import '@/app/extra.css';
 import Nav from './Nav';
 import ProjectPanel from './ProjectPanel';
 import Sections from './Sections';
+import { useLang } from './LangProvider';
 import { PROFILE } from '@/lib/profile';
 import { shapeFor } from '@/lib/shape';
 
@@ -43,6 +44,7 @@ const ROLES = [
 
 function RoleTicker() {
   const [i, setI] = useState(0);
+  const { t } = useLang();
   useEffect(() => {
     const id = setInterval(() => setI((v) => (v + 1) % ROLES.length), 2600);
     return () => clearInterval(id);
@@ -59,7 +61,7 @@ function RoleTicker() {
           transition={{ duration: 0.35 }}
           className="inline-block"
         >
-          {ROLES[i]}
+          {t(ROLES[i])}
         </motion.span>
       </AnimatePresence>
       <span className="ml-1 inline-block h-5 w-2 animate-pulse bg-cyan-300" />
@@ -67,27 +69,30 @@ function RoleTicker() {
   );
 }
 
-function timeAgo(iso) {
+function timeAgo(iso, lang) {
+  const en = lang === 'en';
   const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
-  if (m < 60) return 'hace unos minutos';
+  if (m < 60) return en ? 'a few minutes ago' : 'hace unos minutos';
   const h = Math.round(m / 60);
-  if (h < 24) return `hace ${h} h`;
+  if (h < 24) return en ? `${h} h ago` : `hace ${h} h`;
   const d = Math.round(h / 24);
-  if (d < 14) return `hace ${d} ${d === 1 ? 'día' : 'días'}`;
-  if (d < 60) return `hace ${Math.round(d / 7)} sem`;
-  return `hace ${Math.round(d / 30)} meses`;
+  if (d < 14) return en ? `${d} ${d === 1 ? 'day' : 'days'} ago` : `hace ${d} ${d === 1 ? 'día' : 'días'}`;
+  if (d < 60) return en ? `${Math.round(d / 7)} wk ago` : `hace ${Math.round(d / 7)} sem`;
+  return en ? `${Math.round(d / 30)} months ago` : `hace ${Math.round(d / 30)} meses`;
 }
 
 // Se calcula en el navegador para no desfasarse con la caché de la página
 function Ago({ iso }) {
+  const { lang } = useLang();
   const [t, setT] = useState('');
-  useEffect(() => { setT(timeAgo(iso)); }, [iso]);
+  useEffect(() => { setT(timeAgo(iso, lang)); }, [iso, lang]);
   return t ? <span className="text-slate-400">· {t}</span> : null;
 }
 const TICKER = ['JAVA', 'QUARKUS', 'SPRING BOOT', 'PYTHON', 'IA LOCAL', 'REDES', 'CIBERSEGURIDAD', 'NEXT.JS', 'REACT NATIVE', 'THREE.JS', 'MYSQL', 'POSTGRESQL', 'DOCKER', 'GIT'];
 
 export default function Portfolio({ projects, source, systems, skills, latest }) {
   const [selected, setSelected] = useState(null);
+  const { t, profile } = useLang();
   const isMobile = useIsMobile();
   const total = projects.length;
   const real = projects.filter((p) => !p.placeholder).length;
@@ -135,7 +140,7 @@ export default function Portfolio({ projects, source, systems, skills, latest })
             initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.7 }}
             className="title-glow mt-3 text-5xl font-bold leading-[0.95] md:text-7xl lg:text-8xl"
           >
-            <span className="block">Hola, soy</span>
+            <span className="block">{t('Hola, soy')}</span>
             <span className="gradient-text block">{PROFILE.short}</span>
           </motion.h1>
 
@@ -147,7 +152,7 @@ export default function Portfolio({ projects, source, systems, skills, latest })
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}
             className="mt-3 max-w-md text-sm text-slate-300 md:text-lg"
           >
-            {PROFILE.tagline}
+            {profile.tagline}
           </motion.p>
 
           <motion.div
@@ -156,10 +161,10 @@ export default function Portfolio({ projects, source, systems, skills, latest })
           >
             <span className="chip font-mono text-[10px] text-slate-200 md:text-xs">
               <span className={`h-2 w-2 rounded-full ${source === 'github' ? 'bg-emerald-400' : 'bg-amber-400'}`} />
-              {source === 'github' ? 'En vivo desde GitHub' : 'Modo respaldo'}
+              {source === 'github' ? t('En vivo desde GitHub') : t('Modo respaldo')}
             </span>
             <span className="chip font-mono text-[10px] text-fuchsia-200 md:text-xs">
-              {real} {real === 1 ? 'proyecto' : 'proyectos'} · {shape.label}
+              {real} {real === 1 ? t('proyecto') : t('proyectos')} · {t(shape.label)}
             </span>
           </motion.div>
           {latest && (
@@ -170,12 +175,12 @@ export default function Portfolio({ projects, source, systems, skills, latest })
             className="chip pointer-events-auto mt-3 font-mono text-[10px] text-cyan-200 md:text-xs"
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />
-            Último avance: {latest.name}
+            {t('Último avance')}: {latest.name}
             <Ago iso={latest.pushed} />
           </a>
         )}
         <p className="mt-3 hidden max-w-sm font-mono text-[10px] leading-relaxed text-slate-500 md:block">
-            Cada repo nuevo suma una cara: el cubo evoluciona a octaedro, dodecaedro e icosaedro.
+            {t('Cada repo nuevo suma una cara: el cubo evoluciona a octaedro, dodecaedro e icosaedro.')}
           </p>
         </div>
 
@@ -191,7 +196,7 @@ export default function Portfolio({ projects, source, systems, skills, latest })
 
         {selected === null && (
           <div className="floaty pointer-events-none absolute inset-x-0 bottom-6 z-10 text-center font-mono text-[10px] tracking-[0.25em] text-slate-400 md:text-xs">
-            {isMobile ? 'DESLIZA PARA GIRAR · TOCA UNA CARA' : 'ARRASTRA PARA GIRAR · CLIC EN UNA CARA'}
+            {isMobile ? t('DESLIZA PARA GIRAR · TOCA UNA CARA') : t('ARRASTRA PARA GIRAR · CLIC EN UNA CARA')}
           </div>
         )}
       </section>

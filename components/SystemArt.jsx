@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useLang } from './LangProvider';
 
 const stroke = { fill: 'none', stroke: 'url(#sg)', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const mono = { fill: '#cbd5e1', fontSize: 11, fontFamily: 'monospace', textAnchor: 'middle' };
@@ -27,7 +28,7 @@ const ARTS = {
       </>
     );
   },
-  layers: () => (
+  layers: (lang) => (
     <>
       <g {...stroke}>
         <rect x="30" y="22" width="260" height="38" rx="10" />
@@ -36,9 +37,9 @@ const ARTS = {
         <path d="M160 60v20M160 118v20" strokeDasharray="4 4" />
       </g>
       <g {...mono}>
-        <text x="160" y="46">INTERFAZ</text>
-        <text x="160" y="104">DOMINIO</text>
-        <text x="160" y="162">INFRAESTRUCTURA</text>
+        <text x="160" y="46">{lang === 'en' ? 'INTERFACE' : 'INTERFAZ'}</text>
+        <text x="160" y="104">{lang === 'en' ? 'DOMAIN' : 'DOMINIO'}</text>
+        <text x="160" y="162">{lang === 'en' ? 'INFRASTRUCTURE' : 'INFRAESTRUCTURA'}</text>
       </g>
     </>
   ),
@@ -118,6 +119,7 @@ const ARTS = {
 };
 
 function Drawing({ art }) {
+  const { lang } = useLang();
   const draw = ARTS[art] || ARTS.graph;
   return (
     <svg viewBox="0 0 320 200" className="h-full w-full p-4" aria-hidden="true">
@@ -127,7 +129,7 @@ function Drawing({ art }) {
           <stop offset="1" stopColor="#e879f9" />
         </linearGradient>
       </defs>
-      {draw()}
+      {draw(lang)}
     </svg>
   );
 }

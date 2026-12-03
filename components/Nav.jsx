@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from './LangProvider';
 
 const INITIALS = 'EG';
 
@@ -13,6 +14,7 @@ const LINKS = [
 ];
 
 export default function Nav() {
+  const { t, lang, setLang } = useLang();
   const [active, setActive] = useState('proyectos');
   const [hover, setHover] = useState(null);
 
@@ -54,7 +56,7 @@ export default function Nav() {
                       on ? 'text-white' : 'text-slate-400'
                     }`}
                   >
-                    {label}
+                    {t(label)}
                   </a>
                   {on && (
                     <motion.span
@@ -68,10 +70,21 @@ export default function Nav() {
             })}
           </ul>
 
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+            aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+            className="ml-1 flex items-center gap-1 rounded-full border border-white/10 px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition hover:border-cyan-300/60 md:text-[11px]"
+          >
+            <span className={lang === 'es' ? 'text-white' : 'text-slate-500'}>ES</span>
+            <span className="text-slate-600">/</span>
+            <span className={lang === 'en' ? 'text-white' : 'text-slate-500'}>EN</span>
+          </button>
+
           <a href="#contacto" className="group relative ml-1 inline-flex overflow-hidden rounded-full p-[1.5px] md:ml-2">
             <span className="absolute -inset-[300%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee)]" />
             <span className="relative flex items-center gap-2 rounded-full bg-[#090620] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white transition group-hover:bg-[#090620]/60 md:px-5 md:text-[11px]">
-              Contacto
+              {t('Contacto')}
               <span className="transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
             </span>
           </a>
