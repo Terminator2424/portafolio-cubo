@@ -6,7 +6,7 @@ Mi portafolio personal: un cubo Rubik que gira y se mezcla solo. Cada cara es un
 
 **En vivo:** https://edison-gonzalez.vercel.app
 
-![CI](https://github.com/Terminator2424/portafolio-cubo/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Terminator2424/portafolio-cubo/actions/workflows/ci.yml/badge.svg) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Terminator2424_portafolio-cubo&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Terminator2424_portafolio-cubo)
 
 ## Qué hace
 

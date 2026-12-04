@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
@@ -36,11 +36,13 @@ function frameFor(n) {
 
 /* ---------- movimientos tipo Rubik ---------- */
 function randomMove(prev) {
-  let m;
-  do {
-    m = { axis: randItem(['x', 'y', 'z']), layer: randItem([-1, 1]), dir: randItem([-1, 1]) };
-  } while (prev && m.axis === prev.axis && m.layer === prev.layer);
-  return m;
+  const options = [];
+  for (const axis of ['x', 'y', 'z']) {
+    for (const layer of [-1, 1]) {
+      if (!prev || prev.axis !== axis || prev.layer !== layer) options.push({ axis, layer });
+    }
+  }
+  return { ...randItem(options), dir: randItem([-1, 1]) };
 }
 const invert = (m) => ({ ...m, dir: -m.dir });
 function buildSequence() {
