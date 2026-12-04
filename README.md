@@ -1,26 +1,39 @@
 # Portafolio 3D
 
-Mi portafolio personal. En la página principal hay un cubo Rubik que gira y se mezcla solo. Cada cara es uno de mis repositorios de GitHub: al hacer clic en una cara se abre un panel con la descripción, el lenguaje y el enlace al repositorio.
+<!-- DEMO -->
 
-Debajo del cubo hay secciones con quién soy, algunos de los sistemas que he diseñado, mi stack y mis datos de contacto.
+Mi portafolio personal: un cubo Rubik que gira y se mezcla solo. Cada cara es uno de mis repositorios de GitHub, y todo el sitio se arma con lo que hay en mi cuenta, sin editar nada a mano.
+
+**En vivo:** https://edison-gonzalez.vercel.app
+
+![CI](https://github.com/Terminator2424/portafolio-cubo/actions/workflows/ci.yml/badge.svg)
+
+## Qué hace
+
+- Un cubo con un repo por cara. Con más proyectos pasa a octaedro, dodecaedro e icosaedro.
+- Panel por proyecto: descripción, lenguajes, estado (En desarrollo / Activo) y un mini GIF si el README del repo tiene uno.
+- Sección de sistemas: una tarjeta por repo, con un dibujo según su tipo (IA, backend, móvil, seguridad, 3D, datos...).
+- Habilidades detectadas desde lenguajes, topics y README, ordenadas por uso.
+- Español e inglés. Las descripciones se traducen solas.
+- Se actualiza cada 10 minutos con token (cada hora sin token).
 
 ## Cómo funciona
 
-- Los proyectos se leen desde la API de GitHub en el servidor (`lib/github.js`) y se refrescan cada hora. Si subo un repositorio nuevo con descripción, aparece solo.
-- Se ignoran los repositorios privados, los forks, los que no tienen descripción, el repositorio de mi perfil y los que estén en la lista `EXCLUDE`.
-- Primero van los de la lista `FEATURED`, en ese orden. Después se ordenan por tamaño del repositorio y entran los primeros `TOP_PROJECTS`.
-- Si hay menos proyectos que caras, las que sobran muestran "Próximamente".
+Todo se calcula en el servidor (`lib/github.js`) y se guarda en caché, así que el visitante recibe la página ya armada.
+
+- Se leen los repos públicos con descripción. Se ignoran forks, el repo de perfil y los de la lista `EXCLUDE`.
+- Primero van los de `FEATURED`; después, por tamaño. Al cubo entran los primeros `TOP_PROJECTS`.
 - Si la API de GitHub falla, se usan los proyectos de respaldo de `lib/profile.js`.
-- Si el cubo recibe más de seis proyectos, cambia de forma: octaedro, dodecaedro e icosaedro.
 
 ## Qué editar
 
 | Archivo | Para qué |
-|---|---|
-| `lib/profile.js` | Mi nombre, bio, contacto, habilidades, y las listas `FEATURED`, `EXCLUDE` y `TOP_PROJECTS` |
-| `lib/systems.js` | Las tarjetas de la sección de sistemas |
-| `components/Portfolio.jsx` | Textos del inicio y cinta de tecnologías |
-| `public/systems/` | Capturas para las tarjetas de sistemas |
+| --- | --- |
+| `lib/profile.js` | Nombre, bio, contacto, habilidades base, `FEATURED`, `EXCLUDE`, `TOP_PROJECTS`, `HIDE_SKILLS`, textos en inglés (`PROFILE_EN`, `DESC_EN`) |
+| `lib/systems.js` | Ajustes opcionales de una tarjeta (`OVERRIDES`) |
+| `lib/i18n.js` | Traducciones fijas de la interfaz |
+| `public/cv.pdf` | Si existe, aparece el botón "Descargar CV" |
+| `public/systems/` | GIF locales por nombre de proyecto (opcional) |
 
 ## Ejecutar en local
 
@@ -31,12 +44,16 @@ npm run dev
 
 La página queda en http://localhost:3000. Para comprobar que compila: `npm run build`.
 
-Opcional: crear un archivo `.env.local` con `GITHUB_TOKEN=...` (un token de solo lectura de repositorios públicos). Sin token, GitHub limita las consultas y a veces se muestran los proyectos de respaldo.
+Opcional: crear `.env.local` con `GITHUB_TOKEN=...` (token de solo lectura de repositorios públicos). Se usa únicamente en el servidor, nunca lleva el prefijo `NEXT_PUBLIC_`. Sin token, GitHub limita las consultas y a veces se muestra el modo respaldo.
+
+## Seguridad
+
+- Sin formularios, base de datos ni inicio de sesión: la superficie de ataque es mínima.
+- Los datos salen de la API pública de GitHub. Los enlaces externos se validan y se abren con `noopener noreferrer`.
+- Cabeceras de seguridad (`next.config.mjs`): sin iframes, `nosniff`, HSTS, Permissions-Policy y CSP.
+- Dependabot, CodeQL, escaneo de secretos con push protection, CI y SonarQube Cloud.
+- Para reportar una vulnerabilidad, mira [SECURITY.md](SECURITY.md).
 
 ## Tecnologías
 
-Next.js 14, React 18, three.js con React Three Fiber y drei, postprocessing, react-spring, Framer Motion y Tailwind CSS.
-
-## Publicación
-
-Está desplegado en Vercel. Cada `git push` a la rama `main` publica una versión nueva.
+Next.js 14, React 18, three.js con React Three Fiber y drei, postprocessing, react-spring, Framer Motion y Tailwind CSS. Desplegado en Vercel.
