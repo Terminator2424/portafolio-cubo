@@ -36,7 +36,7 @@ export function LangProvider({ children }) {
       if (!o) return '';
       if (!en) return o.description || '';
       const key = norm(o.name || (o.repo ? o.repo.split('/').pop() : '') || o.title);
-      return DESC[key] || EN[o.description] || o.description || '';
+      return DESC[key] || o.descEn || EN[o.description] || o.description || '';
     };
     return { lang, setLang, t, profile, descOf };
   }, [lang, setLang]);
