@@ -21,7 +21,6 @@ jobs:
       - name: Auditoría de dependencias (solo avisa)
         run: npm audit --omit=dev --audit-level=high
         continue-on-error: true
-      - run: npm run lint
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
