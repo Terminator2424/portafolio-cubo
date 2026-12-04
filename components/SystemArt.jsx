@@ -138,15 +138,39 @@ function Drawing({ art }) {
 export default function SystemArt({ s }) {
   const [live, setLive] = useState(false);
   const [broken, setBroken] = useState(false);
+  const [bad, setBad] = useState([]);
+  const { t } = useLang();
 
   if (s.image) {
     return <img src={s.image} alt={s.title} className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />;
   }
 
   const hasGif = s.gif && !broken;
+  const okShots = (!s.gif && Array.isArray(s.shots) ? s.shots : []).filter((x) => !bad.includes(x));
   return (
     <div className="relative h-full w-full" onMouseEnter={() => setLive(true)} onTouchStart={() => setLive(true)}>
       <Drawing art={s.art} />
+      {okShots.length > 0 && (
+        <>
+          {live && (
+            <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#0b0820] p-3 opacity-0 transition duration-500 group-hover:opacity-100">
+              {okShots.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${t('Capturas')} · ${s.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setBad((b) => [...b, src])}
+                  className="h-full w-auto max-w-[33%] rounded-md object-contain"
+                />
+              ))}
+            </div>
+          )}
+          <span className="chip pointer-events-none absolute bottom-3 right-3 font-mono text-[10px] text-fuchsia-200">▣ {t('Capturas').toUpperCase()}</span>
+        </>
+      )}
       {hasGif && (
         <>
           {live && (
