@@ -57,6 +57,37 @@ function LangBar({ langs }) {
     </div>
   );
 }
+function Shots({ shots, name }) {
+  const { t } = useLang();
+  const [bad, setBad] = useState([]);
+  const ok = shots.filter((s) => !bad.includes(s));
+  if (ok.length === 0) return null;
+  return (
+    <div className="mt-4 overflow-hidden rounded-xl border border-cyan-300/25 bg-black/40 shadow-[0_0_24px_rgba(34,211,238,0.15)]">
+      <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-3 py-1.5">
+        <span className="h-2 w-2 rounded-full bg-fuchsia-400/80" />
+        <span className="h-2 w-2 rounded-full bg-violet-400/80" />
+        <span className="h-2 w-2 rounded-full bg-cyan-300/80" />
+        <span className="ml-2 truncate font-mono text-[10px] tracking-[0.18em] text-slate-400">{t('Capturas').toUpperCase()} · {name}</span>
+      </div>
+      <div className="flex items-center justify-center gap-2 bg-[#05010f] p-2">
+        {ok.map((src) => (
+          <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1">
+            <img
+              src={src}
+              alt={`${t('Capturas')} · ${name}`}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setBad((b) => [...b, src])}
+              className="mx-auto block max-h-40 w-auto max-w-full rounded-md object-contain md:max-h-44"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
 function Body({ project, index, total, onClose, onPrev, onNext }) {
   const color = LANG_COLORS[project.language] || '#22d3ee';
   const { t, descOf } = useLang();
@@ -97,6 +128,8 @@ function Body({ project, index, total, onClose, onPrev, onNext }) {
       <LangBar langs={project.languages} />
 
       {project.gif && <Demo key={project.gif} src={project.gif} name={project.name} />}
+
+      {!project.gif && project.shots?.length > 0 && <Shots key={project.shots[0]} shots={project.shots} name={project.name} />}
 
       {project.topics?.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
