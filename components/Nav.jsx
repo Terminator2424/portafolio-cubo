@@ -48,11 +48,11 @@ export default function Nav() {
             {LINKS.map(([label, id], i) => {
               const on = current === id;
               return (
-                <li key={id} className={`relative ${i >= 2 ? 'hidden md:block' : ''}`}>
+                <li key={id} className={`relative ${i >= 1 ? 'hidden md:block' : ''}`}>
                   <a
                     href={`#${id}`}
                     onMouseEnter={() => setHover(id)}
-                    className={`relative z-10 block rounded-full px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors md:px-4 md:text-[11px] ${
+                    className={`relative z-10 block whitespace-nowrap rounded-full px-2 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors md:px-4 md:text-[11px] ${
                       on ? 'text-white' : 'text-slate-400'
                     }`}
                   >
@@ -74,7 +74,7 @@ export default function Nav() {
             type="button"
             onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
             aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
-            className="ml-1 flex items-center gap-1 rounded-full border border-white/10 px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition hover:border-cyan-300/60 md:text-[11px]"
+            className="ml-1 flex items-center gap-1 whitespace-nowrap rounded-full border border-white/10 px-2 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition hover:border-cyan-300/60 md:text-[11px]"
           >
             <span className={lang === 'es' ? 'text-white' : 'text-slate-500'}>ES</span>
             <span className="text-slate-600">/</span>
@@ -83,7 +83,7 @@ export default function Nav() {
 
           <a href="#contacto" className="group relative ml-1 inline-flex overflow-hidden rounded-full p-[1.5px] md:ml-2">
             <span className="absolute -inset-[300%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee)]" />
-            <span className="relative flex items-center gap-2 rounded-full bg-[#090620] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white transition group-hover:bg-[#090620]/60 md:px-5 md:text-[11px]">
+            <span className="relative flex items-center gap-2 rounded-full bg-[#090620] px-3 py-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em] text-white transition group-hover:bg-[#090620]/60 md:px-5 md:text-[11px]">
               {t('Contacto')}
               <span className="transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
             </span>
